@@ -1,28 +1,59 @@
-# MVC-BienesRa-ces
+# Bienes Raíces
 
-## Proyecto con php utilizando Model View Controller para crear, actualizar propiedades y vendedores
+Aplicación web en PHP para consultar propiedades y administrar propiedades y vendedores. Está organizada con el patrón MVC y utiliza MySQL para almacenar los datos.
 
-## Que cosas se implementarón
+## Funcionalidades
 
-1. ### Aplicar el Model View Controller
-2. ### Utilizar Cruds para agregar, actualizar o eliminar propiedades y vendedores.
-3. ### Incorporar mailTrap para simular el envio de emails.
-4. ### Para validar que la información del usuario, propiedades y vendedores aparezcan utilize TablePlus
-5. ### Continuar trabajando con sass, y compilar css, js mediante el gulpFile
+- Páginas públicas de inicio, propiedades, detalle, nosotros y contacto.
+- Inicio y cierre de sesión para proteger el panel administrativo.
+- Operaciones CRUD para propiedades y vendedores.
+- Carga y redimensionamiento de imágenes de propiedades.
+- Envío de consultas del formulario de contacto mediante SMTP.
+- Compilación de Sass, JavaScript e imágenes con Gulp.
 
-## Nota
+## Tecnologías
 
-### Probe subir el sitio web en diversos servidores pero hasta el momento no he tenido exito espero en un futuro poder realizar esto, para qur todos puedan visitar la página
+- PHP, MySQL y arquitectura MVC.
+- JavaScript y Sass.
+- Composer: PHPMailer, Intervention Image y PHP dotenv.
+- Node.js y Gulp para compilar recursos.
 
-## Imágenes
+## Estructura
 
-![alt text](image.png)
-![alt text](image-1.png)
-![alt text](image-2.png)
+- `public/`: punto de entrada, recursos compilados e imágenes cargadas.
+- `controllers/`, `models/` y `views/`: lógica de aplicación, datos e interfaces.
+- `includes/`: inicialización, utilidades y configuración de base de datos.
+- `src/`: fuentes Sass, JavaScript e imágenes.
 
-## Tecnologías utilizadas
+## Puesta en marcha
 
-<img src="https://github.com/devicons/devicon/blob/master/icons/php/php-original.svg" title="Php" alt="Php" width="40" height="40"/>&nbsp;
-<img src="https://github.com/devicons/devicon/blob/master/icons/mysql/mysql-original.svg" title="MySql" alt="MySql" width="40" height="40"/>&nbsp;
-<img src="https://github.com/devicons/devicon/blob/master/icons/sass/sass-original.svg" title="SASS" alt="SASS" width="40" height="40"/>&nbsp;
-<img src="https://github.com/devicons/devicon/blob/master/icons/javascript/javascript-plain.svg" title="JAVASCRIPT" alt="JAVASCRIPT" width="40" height="40"/>&nbsp;
+Requisitos: PHP con las extensiones `mysqli` y `gd`, MySQL, Composer y Node.js con npm.
+
+1. Instala las dependencias:
+
+   ```sh
+   composer install
+   npm install
+   ```
+
+2. Crea la base de datos y las tablas que utiliza la aplicación. La conexión está configurada en `includes/config/database.php` y actualmente apunta a `localhost`, usuario `root`, contraseña `root` y base de datos `bienesraices_crud`; ajusta esos valores a tu entorno.
+3. Para habilitar el formulario de contacto, crea `includes/.env` con las credenciales SMTP:
+
+   ```dotenv
+   EMAIL_HOST=host-smtp
+   EMAIL_USER=usuario
+   EMAIL_PASS=contraseña
+   EMAIL_PORT=587
+   ```
+
+4. Compila los recursos:
+
+   ```sh
+   npm run build
+   ```
+
+   Durante el desarrollo, `npm run dev` compila y observa cambios en Sass, JavaScript e imágenes.
+
+5. Configura el servidor web para usar `public/` como raíz y enviar las rutas de la aplicación a `public/index.php`.
+
+El repositorio no incluye un archivo de esquema SQL ni una configuración de servidor web.
